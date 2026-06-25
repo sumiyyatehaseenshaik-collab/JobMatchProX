@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JobMatchProX — Intelligent Recruitment Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🎯</div>
+    <div class="logo-text">
+      <div class="logo-name">JobMatchProX</div>
+      <div class="logo-sub">DSA Recruitment System</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Main</div>
+  <div class="nav-item" data-page="dashboard"><span class="nav-icon">📊</span> Dashboard</div>
+  <div class="nav-item" data-page="candidates"><span class="nav-icon">👤</span> Candidates <span class="nav-badge" id="nav-badge-cand">8</span></div>
+  <div class="nav-item" data-page="jobs"><span class="nav-icon">💼</span> Job Postings <span class="nav-badge" id="nav-badge-jobs">8</span></div>
+
+  <div class="sidebar-section-label">Engine</div>
+  <div class="nav-item" data-page="matching"><span class="nav-icon">🎯</span> Match Engine</div>
+  <div class="nav-item" data-page="interviews"><span class="nav-icon">📅</span> Interviews</div>
+  <div class="nav-item" data-page="analytics"><span class="nav-icon">📈</span> Analytics</div>
+
+  <div class="sidebar-section-label">Algorithms</div>
+  <div class="nav-item" data-page="dsa"><span class="nav-icon">🧮</span> DSA Modules</div>
+
+  <div class="sidebar-section-label">System</div>
+  <div class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span> Settings</div>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">AD</div>
+      <div class="user-info">
+        <div class="user-name">Admin User</div>
+        <div class="user-role">HR Manager</div>
+      </div>
+      <span style="color:var(--text-muted);font-size:14px">⋯</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<div class="main-wrapper">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <div class="topbar-title" id="topbar-title">Dashboard</div>
+    <div class="search-box">
+      <span style="color:var(--text-muted);font-size:14px">🔍</span>
+      <input type="text" id="global-search" placeholder="Search candidates, jobs…"/>
+    </div>
+    <div class="topbar-actions">
+      <div class="btn-icon notif-dot" title="Notifications">🔔</div>
+      <div class="btn-icon" title="Reports" onclick="navigate('analytics')">📋</div>
+      <div class="btn-icon" title="Settings" onclick="navigate('settings')">⚙️</div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       PAGE: DASHBOARD
+  ════════════════════════════════════════ -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div class="breadcrumb">🏠 Home <span>›</span> Dashboard</div>
+      <h1>Welcome back, Admin 👋</h1>
+      <p>Here's your recruitment overview for today — <strong style="color:var(--primary-light)">June 24, 2026</strong></p>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero-gradient" style="margin-bottom:24px">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+        <div>
+          <div style="font-size:13px;color:var(--primary-light);font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">System Status</div>
+          <div style="font-size:22px;font-weight:800;margin-bottom:4px">JobMatchProX is Active</div>
+          <div style="font-size:13px;color:var(--text-secondary)">DSA-powered intelligent matching · AVL Trees · Graph Analysis · Priority Queues</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="navigate('candidates')">➕ Add Candidate</button>
+          <button class="btn btn-secondary" onclick="navigate('matching')">🎯 Run Matching</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="grid grid-4" style="margin-bottom:24px">
+      <div class="stat-card">
+        <div class="stat-icon blue">👤</div>
+        <div class="stat-content">
+          <div class="stat-label">Total Candidates</div>
+          <div class="stat-value" id="stat-candidates">0</div>
+          <div class="stat-change up">↑ 3 this week</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon cyan">💼</div>
+        <div class="stat-content">
+          <div class="stat-label">Open Positions</div>
+          <div class="stat-value" id="stat-jobs">0</div>
+          <div class="stat-change up">↑ 2 posted today</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div class="stat-content">
+          <div class="stat-label">Available Now</div>
+          <div class="stat-value" id="stat-avail">0</div>
+          <div class="stat-change up">↑ 1 newly available</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber">🔥</div>
+        <div class="stat-content">
+          <div class="stat-label">High Priority Jobs</div>
+          <div class="stat-value" id="stat-highprio">0</div>
+          <div class="stat-change down">↓ 1 filled</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-2" style="margin-bottom:24px">
+      <div class="card">
+        <div class="chart-label">🏆 Top Candidates by Match Score</div>
+        <div id="top-candidates-chart"></div>
+      </div>
+      <div class="card">
+        <div class="chart-label">🔥 Top Skill Demand Across Jobs</div>
+        <div id="skill-demand-list"></div>
+      </div>
+    </div>
+
+    <!-- Activity + Quick Actions -->
+    <div class="grid grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div style="font-size:14px;font-weight:700">⚡ Recent Activity</div>
+          <span class="badge badge-primary pulse">Live</span>
+        </div>
+        <div id="activity-feed"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:16px">🧮 DSA Architecture</div>
+        <div class="node-graph">
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+            <div class="node" onclick="navigate('candidates')">Candidates<br><small>LinkedList + AVL</small></div>
+            <div class="node" onclick="navigate('jobs')">Jobs<br><small>Priority Queue</small></div>
+          </div>
+          <div class="node-arrow">→</div>
+          <div class="node center" onclick="navigate('matching')">Match<br>Engine<br>🎯</div>
+          <div class="node-arrow">→</div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+            <div class="node" onclick="navigate('analytics')">Analytics<br><small>HashMap</small></div>
+            <div class="node" onclick="navigate('interviews')">Scheduler<br><small>Greedy</small></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="navigate('dsa')">🧮 View DSA Modules</button>
+          <button class="btn btn-secondary btn-sm" onclick="navigate('analytics')">📊 View Analytics</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE: CANDIDATES
+  ════════════════════════════════════════ -->
+  <div class="page" id="page-candidates">
+    <div class="page-header">
+      <div class="breadcrumb">🏠 Home <span>›</span> Candidates</div>
+      <h1>Candidate Registry</h1>
+      <p>Manage all registered candidates using CustomLinkedList + AVL Tree indexing</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="search-box" style="width:220px">
+          <span style="color:var(--text-muted)">🔍</span>
+          <input type="text" placeholder="Search candidates…" oninput="renderCandidates(this.value)"/>
+        </div>
+        <span id="candidate-count" style="font-size:12px;color:var(--text-muted)">8 candidates</span>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('add-candidate-modal')">➕ Register Candidate</button>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Experience</th><th>Skills</th><th>Status</th><th>Match Score</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="candidates-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE: JOBS
+  ════════════════════════════════════════ -->
+  <div class="page" id="page-jobs">
+    <div class="page-header">
+      <div class="breadcrumb">🏠 Home <span>›</span> Job Postings</div>
+      <h1>Job Postings</h1>
+      <p>Manage active positions stored in a Priority Queue ranked by urgency</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="search-box" style="width:220px">
+          <span style="color:var(--text-muted)">🔍</span>
+          <input type="text" placeholder="Search jobs…" oninput="renderJobs(this.value)"/>
+        </div>
+        <span id="job-count" style="font-size:12px;color:var(--text-muted)">8 positions</span>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('add-job-modal')">➕ Post New Job</button>
+    </div>
+
+    <div class="grid grid-3" id="jobs-grid"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE: MATCHING ENGINE
+  ════════════════════════════════════════ -->
+  <div class="page" id="page-matching">
+    <div class="page-header">
+      <div class="breadcrumb">🏠 Home <span>›</span> Match Engine</div>
+      <h1>🎯 Match Engine</h1>
+      <p>Intelligent candidate-job scoring using weighted DSA algorithms (30% experience · 70% skill overlap)</p>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:24px;gap:20px">
+      <!-- Config Card -->
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;margin-bottom:16px">⚙️ Engine Configuration</div>
+        <div class="form-group">
+          <label class="form-label">Select Job Position</label>
+          <select class="form-control" id="match-job-select">
+            <option value="">— Select a Job —</option>
+          </select>
+        </div>
+        <div style="background:var(--bg-dark);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:16px">
+          <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px">Scoring Weights</div>
+          <div class="info-row"><span class="info-label">Experience Weight</span><span class="info-value" style="color:var(--primary-light)">30%</span></div>
+          <div class="info-row"><span class="info-label">Skill Overlap Weight</span><span class="info-value" style="color:var(--success)">70%</span></div>
+          <div class="info-row"><span class="info-label">Algorithm</span><span class="info-value">Weighted Score + MergeSort</span></div>
+          <div class="info-row"><span class="info-label">Match Threshold</span><span class="info-value">≥ 70% = Matched</span></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="runMatching()">🚀 Run Matching Engine</button>
+      </div>
+
+      <!-- Score Legend -->
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;margin-bottom:16px">📊 Score Interpretation</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:8px">
+            <div style="font-size:22px;font-weight:900;color:var(--success);width:50px">70–100</div>
+            <div><div style="font-weight:600;color:var(--success)">✅ Matched</div><div style="font-size:12px;color:var(--text-muted)">Candidate qualifies for immediate interview</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:8px">
+            <div style="font-size:22px;font-weight:900;color:var(--warning);width:50px">40–69</div>
+            <div><div style="font-weight:600;color:var(--warning)">⚠️ Partial Match</div><div style="font-size:12px;color:var(--text-muted)">May qualify with additional training</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:8px">
+            <div style="font-size:22px;font-weight:900;color:var(--danger);width:50px">0–39</div>
+            <div><div style="font-weight:600;color:var(--danger)">❌ Not Matched</div><div style="font-size:12px;color:var(--text-muted)">Insufficient experience or skill overlap</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="card">
+      <div style="font-size:15px;font-weight:700;margin-bottom:16px">🏆 Matching Results</div>
+      <div id="match-results">
+        <div class="empty-state">
+          <div class="empty-icon">🎯</div>
+          <h3>Ready to Match</h3>
+          <p>Select a job and click "Run Matching Engine" to find the best candidates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE: ANALYTICS
+  ════════════════════════════════════════ -->
+  <div class="page" id="page-analytics">
+    <div class="page-header">
+      <div class="breadcrumb">🏠 Home <span>›</span> Analytics</div>
+      <h1>📈 Analytics & Reports</h1>
+      <p>System insights powered by CustomHashMap skill frequency analysis</p>
+    </div>
+
+    <!-- Stat Row -->
+    <div class="grid grid-4" style="margin-bottom:24px">
+      <div class="stat-card"><div class="stat-icon blue">⏱</div><div class="stat-content"><div class="stat-label">Avg Experience</div><div class="stat-value" id="analytics-stat-1">—</div><div class="stat-change up">years per candidate</div></div></div>
+      <div class="stat-card"><div class="stat-icon green">🎯</div><div class="stat-content"><div class="stat-label">Avg Match Score</div><div class="stat-value" id="analytics-stat-2">—</div><div class="stat-change up">across all candidates</div></div></div>
+      <div class="stat-card"><div class="stat-icon cyan">✅</div><div class="stat-content"><div class="stat-label">Available</div><div class="stat-value" id="analytics-stat-3">—</div><div class="stat-change">ready to interview</div></div></div>
+      <div class="stat-card"><div class="stat-icon amber">🔥</div><div class="stat-content"><div class="stat-label">High Priority</div><div class="stat-value" id="analytics-stat-4">—</div><div class="stat-change">urgent openings</div></div></div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:24px">
+      <!-- Experience Distribution -->
+      <div class="card">
+        <div class="chart-label">📊 Candidate Experience Distribution</div>
+        <div id="exp-chart" style="height:220px"></div>
+      </div>
+
+      <!-- Priority Donut -->
+      <div class="card">
+        <div class="chart-label">🎯 Job Priority Breakdown</div>
+        <div id="prio-donut" style="padding:10px 0"></div>
+      </div>
+    </div>
+
+    <!-- Skill Frequency -->
+    <div class="card">
+      <div style="font-size:15px;font-weight:700;margin-bottom:16px">🔥 Skill Frequency (Candidate Pool)</div>
+      <div id="skill-freq-list"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE: DSA MODULES
+  ════════════════════════════════════════ -->
+  <div class="page" id="page-dsa">
+    <div class="page-header">
+      <div class="breadcrumb">🏠 Home <span>›</span> DSA Modules</div>
+      <h1>🧮 DSA Modules</h1>
+      <p>Interactive visualizations of all data structures and algorithms powering JobMatchProX</p>
+    </div>
+
+    <!-- Module Grid -->
+    <div class="grid grid-3" style="margin-bottom:28px">
+      <div class="algo-card" onclick="runDSADemo('sort')">
+        <div class="algo-card-tag">O(n log n)</div>
+        <div class="algo-card-icon">🔀</div>
+        <div class="algo-card-title">Sorting Algorithms</div>
+        <div class="algo-card-desc">MergeSort, QuickSort, HeapSort, RadixSort — rank candidates by match score efficiently.</div>
+      </div>
+      <div class="algo-card" onclick="runDSADemo('tree')">
+        <div class="algo-card-tag">O(log n)</div>
+        <div class="algo-card-icon">🌳</div>
+        <div class="algo-card-title">AVL & BST Trees</div>
+        <div class="algo-card-desc">Self-balancing trees for O(log n) candidate score indexing and fast range queries.</div>
+      </div>
+      <div class="algo-card" onclick="runDSADemo('graph')">
+        <div class="algo-card-tag">BFS / DFS</div>
+        <div class="algo-card-icon">🕸</div>
+        <div class="algo-card-title">Graph Algorithms</div>
+        <div class="algo-card-desc">BFS, DFS, Prim's MST on Candidate–Skill–Job bipartite relationship graphs.</div>
+      </div>
+      <div class="algo-card" onclick="runDSADemo('knapsack')">
+        <div class="algo-card-tag">O(n·W)</div>
+        <div class="algo-card-icon">🎒</div>
+        <div class="algo-card-title">0/1 Knapsack</div>
+        <div class="algo-card-desc">Optimal candidate selection within hiring budget constraints using dynamic programming.</div>
+      </div>
+      <div class="algo-card" onclick="runDSADemo('lis')">
+        <div class="algo-card-tag">O(n log n)</div>
+        <div class="algo-card-icon">📈</div>
+        <div class="algo-card-title">LIS — Career Growth</div>
+        <div class="algo-card-desc">Longest Increasing Subsequence models career progression paths for candidates.</div>
+      </div>
+      <div class="algo-card" onclick="runDSADemo('search')">
+        <div class="algo-card-tag">O(log n)</div>
+        <div class="algo-card-icon">🔍</div>
+        <div class="algo-card-title">Binary Search</div>
+        <div class="algo-card-desc">Efficient score lookup using CustomSearch binary search on sorted candidate arrays.</div>
+      </div>
+    </div>
+
+    <!-- Demo Panel -->
+    <div class="card" id="dsa-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+        <div style="font-size:15px;font-weight:700" id="dsa-demo-title">Click any module above to run a live demo</div>
+        <span class="badge badge-primary">Interactive Demo</span>
+      </div>
+
+      <div class="grid grid-2" style="gap:20px">
+        <!-- Steps -->
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Algorithm Steps</div>
+          <div id="dsa-steps">
+            <div class="algo-step"><div class="step-num">?</div><span>Select an algorithm module above to begin</span></div>
+          </div>
+        </div>
+        <!-- Visual Output -->
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Visual Output</div>
+          <div id="dsa-output" style="background:var(--bg-dark);border:1px solid var(--border);border-radius:8px;padding:16px;min-height:160px">
+            <div class="empty-state" style="padding:30px 20px">
+              <div style="font-size:36px;margin-bottom:8px">🧮</div>
+              <p style="font-size:13px">Visualization will appear here</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Structures Info -->
+    <div class="grid grid-4" style="margin-top:20px">
+      <div class="card" style="text-align:center">
+        <div style="font-size:28px;margin-bottom:8px">📋</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">CustomLinkedList</div>
+        <div style="font-size:11px;color:var(--text-muted)">Dynamic candidate registry</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:28px;margin-bottom:8px">🗂</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">CustomHashMap</div>
+        <div style="font-size:11px;color:var(--text-muted)">Skill frequency analytics</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:28px;margin-bottom:8px">🏋</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">Priority Queue</div>
+        <div style="font-size:11px;color:var(--text-muted)">Job urgency ordering</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:28px;margin-bottom:8px">🗺</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">Path Optimizer</div>
+        <div style="font-size:11px;color:var(--text-muted)">Dijkstra career routing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE: INTERVIEWS
+  ════════════════════════════════════════ -->
+  <div class="page" id="page-interviews">
+    <div class="page-header">
+      <div class="breadcrumb">🏠 Home <span>›</span> Interviews</div>
+      <h1>📅 Interview Scheduler</h1>
+      <p>Activity Selection greedy algorithm optimizes non-overlapping interview sessions</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;margin-bottom:16px">📅 Scheduled Sessions</div>
+        <div id="interview-timeline"></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:20px">
+          <div style="font-size:15px;font-weight:700;margin-bottom:16px">🧮 Activity Selection Algorithm</div>
+          <div id="activity-result"></div>
+        </div>
+        <div class="card">
+          <div style="font-size:15px;font-weight:700;margin-bottom:12px">📌 Quick Schedule</div>
+          <div class="form-group">
+            <label class="form-label">Candidate</label>
+            <select class="form-control" id="sched-cand"></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Day</label>
+              <select class="form-control" id="sched-day">
+                <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Time Slot</label>
+              <select class="form-control" id="sched-slot">
+                <option value="9-10">9:00 – 10:00</option>
+                <option value="10-11">10:00 – 11:00</option>
+                <option value="11-12">11:00 – 12:00</option>
+                <option value="14-15">14:00 – 15:00</option>
+                <option value="15-16">15:00 – 16:00</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="scheduleInterview()">📅 Schedule Interview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE: SETTINGS
+  ════════════════════════════════════════ -->
+  <div class="page" id="page-settings">
+    <div class="page-header">
+      <div class="breadcrumb">🏠 Home <span>›</span> Settings</div>
+      <h1>⚙️ System Settings</h1>
+      <p>Configure JobMatchProX matching parameters and system preferences</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;margin-bottom:18px">🎯 Matching Configuration</div>
+        <div class="form-group">
+          <label class="form-label">Experience Weight (%)</label>
+          <input type="range" id="settings-exp-weight" min="0" max="100" value="30" class="form-control" style="padding:6px"
+            oninput="document.getElementById('exp-weight-val').textContent=this.value+'%';document.getElementById('skill-weight-val').textContent=(100-this.value)+'%'"/>
+          <div class="form-hint" id="exp-weight-val">30%</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Skill Weight (%) <span style="font-size:10px;color:var(--text-muted)">(auto-calculated)</span></label>
+          <div style="background:var(--bg-dark);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text-secondary)" id="skill-weight-val">70%</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Match Threshold</label>
+          <select class="form-control" id="settings-threshold"
+            onchange="store.settings.threshold=parseInt(this.value)">
+            <option value="60">60% — Relaxed</option>
+            <option value="70" selected>70% — Standard</option>
+            <option value="80">80% — Strict</option>
+            <option value="90">90% — Excellent Only</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Default Sort Algorithm</label>
+          <select class="form-control">
+            <option>MergeSort (Stable, O(n log n))</option>
+            <option>QuickSort (Fast, O(n log n) avg)</option>
+            <option>HeapSort (In-place, O(n log n))</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="saveSettings()">💾 Save Configuration</button>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:20px">
+          <div style="font-size:15px;font-weight:700;margin-bottom:16px">🔔 Notifications</div>
+          <div class="info-row">
+            <span class="info-label">New Candidate Alert</span>
+            <label style="cursor:pointer;display:flex;align-items:center;gap:8px">
+              <input type="checkbox" checked style="accent-color:var(--primary)"/> <span style="font-size:13px">Enabled</span>
+            </label>
+          </div>
+          <div class="info-row">
+            <span class="info-label">High-Score Match Alert</span>
+            <label style="cursor:pointer;display:flex;align-items:center;gap:8px">
+              <input type="checkbox" checked style="accent-color:var(--primary)"/> <span style="font-size:13px">Enabled</span>
+            </label>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Interview Reminders</span>
+            <label style="cursor:pointer;display:flex;align-items:center;gap:8px">
+              <input type="checkbox" checked style="accent-color:var(--primary)"/> <span style="font-size:13px">Enabled</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:15px;font-weight:700;margin-bottom:16px">🧮 Algorithm Info</div>
+          <div class="info-row"><span class="info-label">Data Structures</span><span class="info-value">7 custom DSA</span></div>
+          <div class="info-row"><span class="info-label">Sort Algorithms</span><span class="info-value">Merge, Quick, Heap, Radix</span></div>
+          <div class="info-row"><span class="info-label">Optimization</span><span class="info-value">Knapsack, Activity, LIS</span></div>
+          <div class="info-row"><span class="info-label">Graph Algorithms</span><span class="info-value">BFS, DFS, Prim's MST</span></div>
+          <div class="info-row"><span class="info-label">Version</span><span class="info-value">JobMatchProX v2.0</span></div>
+          <div class="info-row"><span class="info-label">Language</span><span class="info-value">Java (DSA) + HTML Portal</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main-wrapper -->
+
+<!-- ═══════════════════════════════════════
+     MODALS
+════════════════════════════════════════ -->
+
+<!-- Add Candidate Modal -->
+<div class="modal-overlay" id="add-candidate-modal" onclick="if(event.target===this)closeModal('add-candidate-modal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">➕ Register New Candidate</div>
+      <div class="modal-close" onclick="closeModal('add-candidate-modal')">✕</div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input class="form-control" id="new-name" placeholder="e.g. John Smith"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Experience (years)</label>
+        <input class="form-control" id="new-exp" type="number" min="0" max="40" placeholder="e.g. 3"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Skills (comma-separated)</label>
+      <input class="form-control" id="new-skills" placeholder="e.g. Java, Spring Boot, SQL"/>
+      <div class="form-hint">Enter the candidate's technical skills separated by commas</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Availability</label>
+      <select class="form-control" id="new-avail">
+        <option value="true">✅ Available Now</option>
+        <option value="false">❌ Not Available</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('add-candidate-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addCandidate()">➕ Register Candidate</button>
+    </div>
+  </div>
+</div>
+
+<!-- View Candidate Modal -->
+<div class="modal-overlay" id="view-modal" onclick="if(event.target===this)closeModal('view-modal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="view-modal-title">Candidate Profile</div>
+      <div class="modal-close" onclick="closeModal('view-modal')">✕</div>
+    </div>
+    <div id="view-modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('view-modal')">Close</button>
+      <button class="btn btn-primary" onclick="closeModal('view-modal');navigate('matching')">🎯 Match This Candidate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Job Modal -->
+<div class="modal-overlay" id="add-job-modal" onclick="if(event.target===this)closeModal('add-job-modal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">➕ Post New Job</div>
+      <div class="modal-close" onclick="closeModal('add-job-modal')">✕</div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Job Title *</label>
+        <input class="form-control" id="new-job-title" placeholder="e.g. Backend Developer"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Department</label>
+        <input class="form-control" id="new-job-dept" placeholder="e.g. Engineering"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Priority</label>
+        <select class="form-control" id="new-job-priority">
+          <option>High</option><option selected>Medium</option><option>Low</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Min Experience (yrs)</label>
+        <input class="form-control" id="new-job-exp" type="number" min="0" placeholder="e.g. 3"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Required Skills (comma-separated)</label>
+      <input class="form-control" id="new-job-skills" placeholder="e.g. Java, Docker, Kubernetes"/>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('add-job-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addJob()">💼 Post Job</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/app.js"></script>
+<script>
+// Init interview candidate select
+document.addEventListener('DOMContentLoaded', () => {
+  const schedCand = document.getElementById('sched-cand');
+  if (schedCand) {
+    schedCand.innerHTML = store.candidates.map(c => `<option value="${c.id}">${escHtml(c.name)}</option>`).join('');
+  }
+});
+
+// Schedule Interview — appends to store.interviews, never overwrites
+function scheduleInterview() {
+  const candId = document.getElementById('sched-cand').value;
+  const day = document.getElementById('sched-day').value;
+  const slot = document.getElementById('sched-slot').value;
+  const [start, end] = slot.split('-').map(Number);
+  const cand = store.candidates.find(c => c.id === candId);
+  if (!cand) return;
+  // Check for duplicate slot on same day
+  const conflict = store.interviews.find(i => i.day === day && i.start === start);
+  if (conflict) { showToast('error', 'Time Conflict', `${day} ${start}:00 is already booked for ${conflict.cand}.`); return; }
+  store.interviews.push({ cand: cand.name, job: 'General Interview', start, end, day });
+  initInterviews();
+  showToast('success', 'Interview Scheduled', `${cand.name} scheduled for ${day} ${start}:00–${end}:00`);
+}
+
+// Wire settings sliders to store.settings and matching engine
+function saveSettings() {
+  const expW = parseInt(document.getElementById('settings-exp-weight').value) || 30;
+  const threshold = parseInt(document.getElementById('settings-threshold').value);
+  store.settings.expWeight = expW;
+  store.settings.skillWeight = 100 - expW;
+  store.settings.threshold = isNaN(threshold) ? 70 : threshold;
+  showToast('success', 'Settings Saved', 'Matching configuration updated successfully.');
+}
+</script>
+</body>
+</html>
